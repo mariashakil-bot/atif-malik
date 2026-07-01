@@ -1,0 +1,687 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Atif Malik — Senior Software Engineer & Solutions Architect with 10+ years experience in Laravel, Vue.js, AWS. Based in Lahore, Pakistan.">
+<title>Atif Malik — Senior Software Engineer & Solutions Architect</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#020817;--bg2:#040f24;--surface:#061128;--panel:#081530;
+  --border:#0e2044;--border2:#162d5a;
+  --gold:#F59E0B;--gold2:#FCD34D;--blue:#3B82F6;--cyan:#06B6D4;
+  --green:#10B981;--rose:#F43F5E;--purple:#8B5CF6;
+  --text:#F8FAFC;--muted:#94A3B8;--dim:#334155;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'Courier New',Consolas,monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;font-size:15px;line-height:1.65}
+
+/* BG CANVAS */
+#bgc{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* GLOW ORBS */
+.orb-fixed{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;opacity:.06}
+.orb-f1{width:700px;height:700px;background:var(--gold);top:-200px;right:-200px}
+.orb-f2{width:600px;height:600px;background:var(--blue);bottom:-150px;left:-150px}
+
+/* CUSTOM CURSOR */
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .3s,height .3s}
+#cur-r{position:fixed;width:34px;height:34px;border-radius:50%;border:1px solid rgba(245,158,11,.4);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .14s ease}
+
+.page{position:relative;z-index:1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 64px;height:66px;background:rgba(2,8,23,.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(245,158,11,.1)}
+.nav-logo{font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),#D97706);color:#000;text-decoration:none;padding:9px 22px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.06em;transition:all .3s;box-shadow:0 0 20px rgba(245,158,11,.3)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(245,158,11,.5);color:#000}
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:600}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(2,8,23,.97);backdrop-filter:blur(24px);border-bottom:1px solid rgba(245,158,11,.15);padding:20px 20px 28px;flex-direction:column;gap:4px;z-index:499}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--muted);text-decoration:none;font-size:15px;letter-spacing:.1em;text-transform:uppercase;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.05);transition:color .2s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu .mob-cta{background:linear-gradient(135deg,var(--gold),#D97706);color:#000;border-radius:50px;padding:13px 24px;text-align:center;font-weight:700;border:none;margin-top:8px}
+@media(max-width:768px){.hamburger{display:flex}.nav-cta{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 420px;align-items:center;gap:60px;padding:120px 64px 80px;max-width:1300px;margin:0 auto}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:50px;padding:6px 18px;margin-bottom:28px}
+.tag-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:gp 2s ease infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.tag-txt{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+
+.hero-name{font-size:clamp(52px,6.5vw,84px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin-bottom:16px}
+.hero-name .n1{display:block;color:var(--text)}
+.hero-name .n2{display:block;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 40%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200%;animation:gs 5s ease infinite}
+@keyframes gs{0%,100%{background-position:0%}50%{background-position:100%}}
+
+.hero-role{font-family:var(--mono);font-size:clamp(13px,1.8vw,17px);color:var(--cyan);margin-bottom:10px;min-height:26px}
+.hero-role2{font-size:14px;color:var(--muted);margin-bottom:28px;font-family:var(--mono);letter-spacing:.06em}
+.blink{display:inline-block;width:2px;height:.9em;background:var(--cyan);vertical-align:middle;margin-left:2px;animation:bl 1s step-end infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:36px}
+.hero-desc strong{color:var(--gold2);font-weight:600}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:50px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:all .3s;letter-spacing:.04em}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#D97706);color:#000;box-shadow:0 8px 28px rgba(245,158,11,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(245,158,11,.5)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.06);transform:translateY(-3px)}
+
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hstat{display:flex;flex-direction:column;gap:3px;padding-right:32px;border-right:1px solid var(--border2)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-size:34px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-variant-numeric:tabular-nums}
+.hstat-l{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+
+/* HERO RIGHT — 3D CARD */
+.hero-card-wrap{perspective:1200px}
+.hero-card{width:100%;aspect-ratio:3/4;background:linear-gradient(145deg,rgba(245,158,11,.12),rgba(59,130,246,.08));border:1px solid rgba(245,158,11,.2);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;overflow:hidden;transform:rotateY(-12deg) rotateX(6deg);transition:transform .6s ease;box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero-card-wrap:hover .hero-card{transform:rotateY(4deg) rotateX(-3deg)}
+.card-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,.08) 0%,transparent 50%,rgba(59,130,246,.05) 100%);pointer-events:none}
+.card-orb1{position:absolute;width:200px;height:200px;border-radius:50%;background:var(--gold);filter:blur(80px);opacity:.12;top:-60px;right:-60px}
+.card-orb2{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--blue);filter:blur(80px);opacity:.1;bottom:-40px;left:-40px}
+.card-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#000;box-shadow:0 0 40px rgba(245,158,11,.4);animation:float 4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card-name{font-size:20px;font-weight:800;color:var(--text);position:relative;z-index:1}
+.card-title{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;position:relative;z-index:1;text-align:center;padding:0 20px}
+.card-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 20px;position:relative;z-index:1}
+.cbadge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:3px 11px;font-size:10px;color:var(--muted);font-family:var(--mono)}
+.card-exp-bar{width:80%;position:relative;z-index:1}
+.exp-bar-label{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;text-align:center}
+.exp-bar-track{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.exp-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;width:100%;animation:pulse-bar 3s ease-in-out infinite}
+@keyframes pulse-bar{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* DIVIDER */
+.div-line{height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.3),rgba(59,130,246,.3),transparent);margin:0 64px}
+
+/* SECTION */
+.sec{padding:96px 64px;max-width:1300px;margin:0 auto}
+.sec-eye{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance}
+.sec-title span{background:linear-gradient(135deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:56px}
+
+/* SKILLS — HEXAGON GRID STYLE */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sk-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:18px;padding:28px;transition:all .3s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sk-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-4px);background:rgba(245,158,11,.03)}
+.sk-card:hover::before{transform:scaleX(1)}
+.sk-card-icon{font-size:28px;margin-bottom:12px}
+.sk-card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:16px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.sk-tag{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:50px;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--muted);transition:all .2s}
+.sk-card:hover .sk-tag{border-color:rgba(245,158,11,.25);color:var(--text)}
+
+/* EXPERIENCE — TIMELINE */
+.exp-wrap{position:relative;padding-left:52px}
+.exp-wrap::before{content:'';position:absolute;left:18px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),var(--blue),var(--purple),var(--green))}
+.exp-entry{position:relative;margin-bottom:44px}
+.exp-dot{position:absolute;left:-41px;top:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 16px rgba(245,158,11,.5)}
+.exp-dot-gold{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.exp-dot-blue{background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.exp-dot-purple{background:linear-gradient(135deg,var(--purple),var(--blue))}
+.exp-dot-green{background:linear-gradient(135deg,var(--green),var(--cyan))}
+.exp-dot-rose{background:linear-gradient(135deg,var(--rose),var(--purple))}
+.exp-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:16px;padding:28px 32px;transition:all .3s}
+.exp-card:hover{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.02);transform:translateX(6px)}
+.exp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+.exp-role{font-size:19px;font-weight:800;color:var(--text)}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;white-space:nowrap;padding:4px 12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:50px}
+.exp-co{font-size:13px;color:var(--muted);margin-bottom:16px}
+.exp-pts{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-pts li{font-size:13px;color:var(--muted);display:flex;gap:10px;line-height:1.6}
+.exp-pts li::before{content:'▸';color:var(--gold);flex-shrink:0;margin-top:1px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.proj-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 40px rgba(245,158,11,.08)}
+.proj-thumb{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pt-aws{background:linear-gradient(135deg,#0a1628,#1a2a4a)}
+.pt-saas{background:linear-gradient(135deg,#0a0828,#1a1040)}
+.pt-iot{background:linear-gradient(135deg,#001a10,#003020)}
+.pt-estate{background:linear-gradient(135deg,#1a0a00,#2a1500)}
+.pt-customs{background:linear-gradient(135deg,#050020,#0a0040)}
+.pt-ecom{background:linear-gradient(135deg,#001028,#001a40)}
+.proj-thumb-icon{font-size:56px;filter:drop-shadow(0 0 20px rgba(245,158,11,.4));animation:float 4s ease-in-out infinite}
+.proj-body{padding:20px 22px;flex:1;display:flex;flex-direction:column;gap:10px}
+.proj-type{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:50px;display:inline-block;width:fit-content}
+.pt-enterprise{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.25)}
+.pt-saas-badge{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.25)}
+.pt-real{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.proj-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
+.proj-desc{font-size:12px;color:var(--muted);line-height:1.65;flex:1}
+.proj-tech{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.ptag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:50px;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--dim)}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-title{font-size:clamp(34px,4.5vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:16px;text-wrap:balance}
+.contact-title span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-txt{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:32px}
+.contact-cards{display:flex;flex-direction:column;gap:12px}
+.cc{display:flex;align-items:center;gap:14px;padding:16px 20px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px;text-decoration:none;transition:all .3s}
+.cc:hover{border-color:rgba(245,158,11,.35);transform:translateX(8px);background:rgba(245,158,11,.03)}
+.cc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ci-gold{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25)}
+.ci-blue{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2)}
+.ci-green{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2)}
+.cc-lbl{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.cc-val{font-size:13px;color:var(--text);font-weight:500}
+
+/* EDU */
+.edu-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:24px;transition:border-color .3s}
+.edu-card:hover{border-color:rgba(245,158,11,.25)}
+.edu-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--blue));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.edu-degree{font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.edu-uni{font-size:13px;color:var(--muted)}
+.edu-year{font-family:var(--mono);font-size:11px;color:var(--gold);margin-top:6px;letter-spacing:.1em}
+
+/* REVEAL */
+.reveal{opacity:1;transform:translateY(0);transition:opacity .8s ease,transform .8s ease}
+.reveal.hidden{opacity:0;transform:translateY(36px)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 64px;max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.ftxt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+
+/* ── TABLET 1024px ── */
+@media(max-width:1024px){
+  nav{padding:0 28px}
+  .nav-links{gap:24px}
+  .hero{grid-template-columns:1fr;padding:110px 28px 64px;gap:0}
+  .hero-card-wrap{display:none}
+  .hero-name{font-size:clamp(44px,8vw,72px)}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .hstat{padding-right:20px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .contact-wrap{grid-template-columns:1fr;gap:36px}
+  .sec{padding:72px 28px}
+  .div-line{margin:0 28px}
+  footer{padding:24px 28px}
+  .exp-wrap{padding-left:36px}
+  .exp-head{flex-direction:column;gap:8px}
+}
+
+/* ── MOBILE 768px ── */
+@media(max-width:768px){
+  nav{padding:0 16px;height:58px}
+  .nav-links{display:none}
+  .hero{padding:90px 16px 48px}
+  .hero-name{font-size:clamp(38px,10vw,60px);letter-spacing:-.03em}
+  .hero-role{font-size:14px}
+  .hero-role2{font-size:12px;word-break:break-all}
+  .hero-desc{font-size:14px}
+  .hero-btns{gap:10px}
+  .btn{padding:11px 22px;font-size:12px}
+  .hero-stats{gap:14px}
+  .hstat{padding-right:14px}
+  .hstat-n{font-size:26px}
+  .hstat-l{font-size:9px}
+  .skills-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .sec{padding:56px 16px}
+  .sec-title{font-size:clamp(26px,7vw,38px)}
+  .div-line{margin:0 16px}
+  footer{padding:20px 16px;flex-direction:column;gap:6px;text-align:center}
+  .exp-wrap{padding-left:28px}
+  .exp-wrap::before{left:10px}
+  .exp-dot{left:-25px;width:13px;height:13px}
+  .exp-card{padding:20px}
+  .exp-role{font-size:16px}
+  .exp-period{font-size:10px;padding:3px 10px}
+  .contact-wrap{gap:28px}
+  .contact-title{font-size:clamp(28px,8vw,44px)}
+  .edu-card{flex-direction:column;gap:14px;padding:20px}
+  .proj-thumb{height:130px}
+  .proj-thumb-icon{font-size:44px}
+}
+
+/* ── SMALL MOBILE 480px ── */
+@media(max-width:480px){
+  .hero-name{font-size:clamp(32px,11vw,50px)}
+  .hero-role2{font-size:11px;letter-spacing:.02em}
+  .hero-stats{gap:10px}
+  .hstat{padding-right:10px;border-right-color:transparent}
+  .hstat:nth-child(odd){border-right:1px solid var(--border2)}
+  .hstat-n{font-size:22px}
+  .sk-card{padding:20px}
+  .exp-card{padding:16px}
+  .cc{padding:12px 14px}
+  .cc-icon{width:36px;height:36px;font-size:14px}
+  .proj-body{padding:14px 16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .blink{animation:none;opacity:1}
+  .card-avatar,.proj-thumb-icon,.exp-bar-fill{animation:none}
+  #bgc{display:none}
+}
+</style>
+
+<div class="orb-fixed orb-f1"></div>
+<div class="orb-fixed orb-f2"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<canvas id="bgc"></canvas>
+
+<div class="page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AM.dev</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mob-menu">
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#contact" class="mob-cta" onclick="closeMenu()">Hire Me</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      <span class="tag-txt">Open to Senior & Architect Roles</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="n1">Atif Malik</span>
+      <span class="n2">Solutions Architect</span>
+    </h1>
+    <div class="hero-role" id="typed"><span class="blink"></span></div>
+    <div class="hero-role2">atifmalik2009@gmail.com &nbsp;·&nbsp; +92 320 4322797 &nbsp;·&nbsp; Lahore, Pakistan</div>
+    <p class="hero-desc">Full-stack engineer and solutions architect with <strong>10+ years</strong> designing, building, and scaling enterprise-grade web applications. Deep expertise in <strong>Laravel, Vue.js, AWS</strong>, and <strong>HMRC customs systems</strong>. Proven team lead, architect, and AI-assisted development advocate.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn btn-gold">View Experience</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">10+</span><span class="hstat-l">Years Experience</span></div>
+      <div class="hstat"><span class="hstat-n">5</span><span class="hstat-l">Companies</span></div>
+      <div class="hstat"><span class="hstat-n">20+</span><span class="hstat-l">Projects Shipped</span></div>
+      <div class="hstat"><span class="hstat-n">AWS</span><span class="hstat-l">Certified Stack</span></div>
+    </div>
+  </div>
+  <div class="hero-card-wrap">
+    <div class="hero-card">
+      <div class="card-shine"></div>
+      <div class="card-orb1"></div>
+      <div class="card-orb2"></div>
+      <div class="card-avatar">AM</div>
+      <div class="card-name">Atif Malik</div>
+      <div class="card-title">Senior Software Engineer<br>Solutions Architect</div>
+      <div class="card-badges">
+        <span class="cbadge">Laravel 10/11</span>
+        <span class="cbadge">Vue.js 3</span>
+        <span class="cbadge">AWS</span>
+        <span class="cbadge">MySQL</span>
+        <span class="cbadge">Docker</span>
+        <span class="cbadge">HMRC CDS</span>
+        <span class="cbadge">Microservices</span>
+      </div>
+      <div class="card-exp-bar">
+        <div class="exp-bar-label">10+ Years of Engineering</div>
+        <div class="exp-bar-track"><div class="exp-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- SKILLS -->
+<div class="sec reveal" id="skills">
+  <div class="sec-eye">Core Expertise</div>
+  <h2 class="sec-title">Technical <span>Skills</span></h2>
+  <p class="sec-sub">A decade of hands-on experience across the full stack — from schema design to AWS infrastructure to Vue.js SPAs.</p>
+  <div class="skills-grid">
+    <div class="sk-card">
+      <div class="sk-card-icon">🏗️</div>
+      <div class="sk-card-title">Application Architecture</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Domain-Driven Design</span><span class="sk-tag">Schema Design</span><span class="sk-tag">REST API Design</span><span class="sk-tag">Microservices</span><span class="sk-tag">Event-Driven Architecture</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-card-icon">⚙️</div>
+      <div class="sk-card-title">Backend</div>
+      <div class="sk-tags">
+        <span class="sk-tag">PHP 8</span><span class="sk-tag">Laravel 10/11</span><span class="sk-tag">Laravel Passport</span><span class="sk-tag">Sanctum</span><span class="sk-tag">Queue Workers</span><span class="sk-tag">WebSockets</span><span class="sk-tag">SQS</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-card-icon">🎨</div>
+      <div class="sk-card-title">Frontend</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Vue.js 3</span><span class="sk-tag">Composition API</span><span class="sk-tag">Vuex</span><span class="sk-tag">Pinia</span><span class="sk-tag">Tailwind CSS</span><span class="sk-tag">Inertia.js</span><span class="sk-tag">Bootstrap</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-card-icon">🗄️</div>
+      <div class="sk-card-title">Database</div>
+      <div class="sk-tags">
+        <span class="sk-tag">MySQL</span><span class="sk-tag">Query Optimization</span><span class="sk-tag">Indexing Strategy</span><span class="sk-tag">Schema Migration</span><span class="sk-tag">Eloquent ORM</span><span class="sk-tag">Redis</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-card-icon">☁️</div>
+      <div class="sk-card-title">Cloud & DevOps</div>
+      <div class="sk-tags">
+        <span class="sk-tag">AWS EC2</span><span class="sk-tag">S3</span><span class="sk-tag">Lambda</span><span class="sk-tag">SQS</span><span class="sk-tag">RDS</span><span class="sk-tag">CI/CD</span><span class="sk-tag">Docker</span><span class="sk-tag">GitHub Actions</span><span class="sk-tag">Nginx</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-card-icon">🤖</div>
+      <div class="sk-card-title">AI & Leadership</div>
+      <div class="sk-tags">
+        <span class="sk-tag">LLM-aided Code Gen</span><span class="sk-tag">Prompt Engineering</span><span class="sk-tag">Team Lead</span><span class="sk-tag">Agile/Scrum</span><span class="sk-tag">Code Review</span><span class="sk-tag">Technical Mentoring</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- EXPERIENCE -->
+<div class="sec reveal" id="experience">
+  <div class="sec-eye">Career History</div>
+  <h2 class="sec-title">10+ Years of <span>Experience</span></h2>
+  <p class="sec-sub">From junior web developer to solutions architect — leading teams, architecting systems, and shipping at scale.</p>
+  <div class="exp-wrap">
+
+    <div class="exp-entry">
+      <div class="exp-dot exp-dot-gold"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Development Team Lead</div>
+          <span class="exp-period">Dec 2023 — Present</span>
+        </div>
+        <div class="exp-co">iCustoms.ai &nbsp;·&nbsp; United Kingdom (Remote)</div>
+        <ul class="exp-pts">
+          <li>Architected iHub/Backoffice — a customs declaration platform on AWS (EC2 + Lambda) handling HMRC integrations and WCO DMS XML push notifications at scale</li>
+          <li>Designed application schemas and optimized MySQL queries for high-throughput customs declaration pipelines (CSP/CCS), reducing query execution time significantly</li>
+          <li>Engineered credential-isolated multi-service AWS configurations using prefixed environment variables, cleanly separating SQS, S3, and Lambda authentication contexts</li>
+          <li>Built chunked HTTP ingestion middleware (Transfer-Encoding: chunked) in Laravel for real-time HMRC CNS push notification processing</li>
+          <li>Integrated Freshdesk Solutions API, hardened Laravel Passport OAuth token resolution, and implemented S3 file lifecycle management</li>
+          <li>Introduced AI-assisted development practices — LLM-aided code generation and review — measurably reducing delivery cycle times across the team</li>
+          <li>Led sprint planning, task distribution, and technical architecture decisions for a cross-functional development team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot exp-dot-blue"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Senior Software Engineer</div>
+          <span class="exp-period">Dec 2019 — Dec 2023</span>
+        </div>
+        <div class="exp-co">ThinkDone Solutions &nbsp;·&nbsp; Lahore, Pakistan</div>
+        <ul class="exp-pts">
+          <li>Designed and delivered full-stack Laravel + Vue.js SaaS applications from architecture through production deployment</li>
+          <li>Applied database optimization strategies including composite indexing, query profiling, N+1 elimination, and caching layers to support growing data volumes</li>
+          <li>Built WebSocket-powered real-time features and complex REST APIs consumed by Vue.js SPAs</li>
+          <li>Established CI/CD pipelines and AWS deployment workflows; owned multi-environment release management</li>
+          <li>Mentored junior engineers; drove adoption of clean code practices, SOLID principles, and test coverage standards across the team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot exp-dot-purple"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Senior Web Developer</div>
+          <span class="exp-period">Nov 2018 — Nov 2019</span>
+        </div>
+        <div class="exp-co">DOTWEB Internet Solutions &nbsp;·&nbsp; Lahore, Pakistan</div>
+        <ul class="exp-pts">
+          <li>Delivered multiple client-facing Laravel + Vue.js applications across the full software lifecycle</li>
+          <li>Led client communication, technical estimation, and cross-team coordination on concurrent projects</li>
+          <li>Refactored and modernized legacy codebases, improving performance and long-term maintainability</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot exp-dot-green"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Backend Developer</div>
+          <span class="exp-period">Aug 2016 — Oct 2018</span>
+        </div>
+        <div class="exp-co">Rightdeed Media &nbsp;·&nbsp; Lahore, Pakistan</div>
+        <ul class="exp-pts">
+          <li>Built a real estate web platform and employee management portal using Laravel, jQuery, and Bootstrap</li>
+          <li>Managed full application lifecycle from requirements gathering through production on multiple concurrent projects</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry">
+      <div class="exp-dot exp-dot-rose"></div>
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Web Developer</div>
+          <span class="exp-period">Oct 2015 — Jul 2016</span>
+        </div>
+        <div class="exp-co">DIY Geeks &nbsp;·&nbsp; Lahore, Pakistan</div>
+        <ul class="exp-pts">
+          <li>Developed an e-commerce platform and IoT hardware integration layer using PHP/Laravel and WebSockets</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- PROJECTS -->
+<div class="sec reveal" id="projects">
+  <div class="sec-eye">Notable Work</div>
+  <h2 class="sec-title">Projects <span>Shipped</span></h2>
+  <p class="sec-sub">Enterprise platforms, SaaS products, and integrations built and scaled across a decade of engineering.</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-thumb pt-customs"><div class="proj-thumb-icon">🛃</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-enterprise">Enterprise</span>
+        <div class="proj-title">iHub / Backoffice — HMRC Customs Platform</div>
+        <p class="proj-desc">Customs declaration platform on AWS handling HMRC integrations, WCO DMS XML push notifications, and high-throughput CSP/CCS pipelines at scale.</p>
+        <div class="proj-tech"><span class="ptag">Laravel</span><span class="ptag">AWS Lambda</span><span class="ptag">EC2</span><span class="ptag">SQS</span><span class="ptag">HMRC API</span><span class="ptag">MySQL</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb pt-saas"><div class="proj-thumb-icon">⚡</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-saas-badge">SaaS</span>
+        <div class="proj-title">Full-Stack SaaS Platform — ThinkDone</div>
+        <p class="proj-desc">Enterprise SaaS applications with Laravel + Vue.js, WebSocket real-time features, Redis caching, and AWS CI/CD deployment workflows across multiple environments.</p>
+        <div class="proj-tech"><span class="ptag">Laravel</span><span class="ptag">Vue.js 3</span><span class="ptag">Redis</span><span class="ptag">WebSocket</span><span class="ptag">AWS</span><span class="ptag">Docker</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb pt-estate"><div class="proj-thumb-icon">🏠</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-real">Real Estate</span>
+        <div class="proj-title">Real Estate Web Platform</div>
+        <p class="proj-desc">Full real estate listing and employee management portal built on Laravel with advanced search, property management, and role-based access control.</p>
+        <div class="proj-tech"><span class="ptag">Laravel</span><span class="ptag">jQuery</span><span class="ptag">Bootstrap</span><span class="ptag">MySQL</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb pt-iot"><div class="proj-thumb-icon">📡</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-saas-badge">IoT</span>
+        <div class="proj-title">IoT Hardware Integration Layer</div>
+        <p class="proj-desc">E-commerce platform with IoT hardware integration using PHP/Laravel and WebSockets for real-time device communication and data streaming.</p>
+        <div class="proj-tech"><span class="ptag">PHP/Laravel</span><span class="ptag">WebSockets</span><span class="ptag">IoT</span><span class="ptag">MySQL</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb pt-aws"><div class="proj-thumb-icon">☁️</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-enterprise">DevOps</span>
+        <div class="proj-title">AWS Multi-Service Infrastructure</div>
+        <p class="proj-desc">Credential-isolated multi-service AWS configurations with prefixed env variables, cleanly separating SQS, S3, and Lambda authentication contexts across teams.</p>
+        <div class="proj-tech"><span class="ptag">AWS EC2</span><span class="ptag">S3</span><span class="ptag">Lambda</span><span class="ptag">SQS</span><span class="ptag">RDS</span><span class="ptag">GitHub Actions</span></div>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-thumb pt-ecom"><div class="proj-thumb-icon">🛒</div></div>
+      <div class="proj-body">
+        <span class="proj-type pt-real">E-Commerce</span>
+        <div class="proj-title">Multi-client E-commerce Apps</div>
+        <p class="proj-desc">Multiple client-facing Laravel + Vue.js e-commerce applications delivered across the full software lifecycle — requirements, development, deployment, and maintenance.</p>
+        <div class="proj-tech"><span class="ptag">Laravel</span><span class="ptag">Vue.js</span><span class="ptag">Tailwind</span><span class="ptag">Inertia.js</span><span class="ptag">MySQL</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- EDUCATION -->
+<div class="sec reveal">
+  <div class="sec-eye">Education</div>
+  <h2 class="sec-title" style="margin-bottom:36px">Academic <span>Background</span></h2>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Science, Computer Science</div>
+      <div class="edu-uni">The University of Lahore &nbsp;·&nbsp; Lahore, Pakistan</div>
+      <div class="edu-year">2012 — 2016</div>
+    </div>
+  </div>
+</div>
+
+<div class="div-line"></div>
+
+<!-- CONTACT -->
+<div class="sec reveal" id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="sec-eye">Let's Connect</div>
+      <h2 class="contact-title">Ready to build something <span>great</span>?</h2>
+      <p class="contact-txt">Available for senior engineering roles, solutions architecture consulting, and team leadership positions. 10+ years of proven delivery in regulated, high-stakes environments.</p>
+      <a href="mailto:atifmalik2009@gmail.com" class="btn btn-gold">Send an Email</a>
+    </div>
+    <div class="contact-cards">
+      <a href="mailto:atifmalik2009@gmail.com" class="cc">
+        <div class="cc-icon ci-gold">✉</div>
+        <div><div class="cc-lbl">Email</div><div class="cc-val">atifmalik2009@gmail.com</div></div>
+      </a>
+      <a href="tel:+923204322797" class="cc">
+        <div class="cc-icon ci-blue">📞</div>
+        <div><div class="cc-lbl">Phone</div><div class="cc-val">+92 320 4322797</div></div>
+      </a>
+      <a href="https://linkedin.com/in/atifmalik-195b55122" target="_blank" class="cc">
+        <div class="cc-icon ci-blue">🔗</div>
+        <div><div class="cc-lbl">LinkedIn</div><div class="cc-val">linkedin.com/in/atifmalik-195b55122</div></div>
+      </a>
+      <div class="cc">
+        <div class="cc-icon ci-green">📍</div>
+        <div><div class="cc-lbl">Location</div><div class="cc-val">Lahore, Pakistan — Open to Remote</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="ftxt">ATIF MALIK © 2025</span>
+  <span class="ftxt">Senior Software Engineer · Solutions Architect · Lahore</span>
+</footer>
+
+</div>
+
+<script>
+// MOBILE MENU
+function toggleMenu(){const h=document.getElementById('ham'),m=document.getElementById('mob-menu');h.classList.toggle('open');m.classList.toggle('open')}
+function closeMenu(){document.getElementById('ham').classList.remove('open');document.getElementById('mob-menu').classList.remove('open')}
+
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r')
+let mx=0,my=0,rx=0,ry=0
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'})
+;(function ar(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(ar)})()
+document.querySelectorAll('a,button,.proj-card,.sk-card,.exp-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='50px';curR.style.height='50px'})
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='34px';curR.style.height='34px'})
+})
+
+// BG PARTICLES
+;(function(){
+  const c=document.getElementById('bgc')
+  const ctx=c.getContext('2d')
+  let W=c.width=innerWidth,H=c.height=innerHeight
+  window.addEventListener('resize',()=>{W=c.width=innerWidth;H=c.height=innerHeight})
+  const N=180,pts=[]
+  const cols=['#F59E0B','#3B82F6','#06B6D4','#8B5CF6','#10B981']
+  for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.3,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*.5+.15})
+  let mx2=W/2,my2=H/2
+  window.addEventListener('mousemove',e=>{mx2=e.clientX;my2=e.clientY})
+  function draw(){
+    ctx.clearRect(0,0,W,H)
+    pts.forEach(p=>{
+      const dx=mx2-p.x,dy=my2-p.y,d=Math.sqrt(dx*dx+dy*dy)
+      if(d<220){p.vx+=dx*.00009;p.vy+=dy*.00009}
+      p.x+=p.vx;p.y+=p.vy
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+      ctx.fillStyle=p.c;ctx.globalAlpha=p.a;ctx.fill()
+    })
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy)
+      if(d<95){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle='#F59E0B';ctx.globalAlpha=(1-d/95)*.07;ctx.lineWidth=.6;ctx.stroke()}
+    }
+    ctx.globalAlpha=1;requestAnimationFrame(draw)
+  }
+  draw()
+})()
+
+// TYPEWRITER
+;(function(){
+  const roles=['Senior Software Engineer','Solutions Architect','Laravel + Vue.js Expert','AWS Infrastructure Lead','Development Team Lead']
+  let ri=0,ci=0,del=false
+  const el=document.getElementById('typed')
+  function tick(){
+    const w=roles[ri]
+    if(!del){ci++;el.innerHTML=w.slice(0,ci)+'<span class="blink"></span>';if(ci===w.length){del=true;setTimeout(tick,2000);return}}
+    else{ci--;el.innerHTML=w.slice(0,ci)+'<span class="blink"></span>';if(ci===0){del=false;ri=(ri+1)%roles.length}}
+    setTimeout(tick,del?32:72)
+  }
+  setTimeout(tick,600)
+})()
+
+// SCROLL REVEAL
+;(function(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hidden');e.target.classList.add('visible')}}),{threshold:.08})
+  document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('hidden');obs.observe(el)})
+})()
+</script>
